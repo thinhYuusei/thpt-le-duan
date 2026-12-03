@@ -8,124 +8,162 @@
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f6fc;
+    background: #f3f7fc;
     color: #263445;
+    line-height: 1.6;
 }
 
 header {
     background: #0756a5;
     color: white;
+    padding: 25px 15px;
     text-align: center;
-    padding: 35px 15px;
 }
 
 header h1 {
     font-size: 28px;
-    margin-bottom: 12px;
+}
+
+header p {
+    margin-top: 8px;
 }
 
 nav {
-    background: #034078;
-    padding: 16px 8px;
+    background: #063c75;
+    padding: 14px;
     text-align: center;
+    position: sticky;
+    top: 0;
 }
 
 nav a {
     color: white;
     text-decoration: none;
     margin: 8px;
-    display: inline-block;
     font-weight: bold;
 }
 
-nav a:hover {
-    color: #ffda65;
-}
-
 .banner {
-    background: linear-gradient(135deg, #0756a5, #54a5e8);
+    background: linear-gradient(135deg, #0756a5, #28a5df);
     color: white;
     text-align: center;
-    padding: 85px 15px;
+    padding: 75px 20px;
 }
 
 .banner h2 {
-    font-size: 30px;
+    font-size: 32px;
     margin-bottom: 15px;
 }
 
 .banner p {
-    font-size: 17px;
+    font-size: 18px;
 }
 
 section {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 25px;
     background: white;
-    max-width: 950px;
-    margin: 25px auto;
-    padding: 30px 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #dce5ef;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000012;
 }
 
-section h2 {
+h2.title {
     color: #0756a5;
-    margin-bottom: 15px;
+    text-align: center;
+    margin-bottom: 20px;
 }
 
-section p {
-    line-height: 1.8;
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
 }
 
-.community textarea {
+.photo {
+    background: #edf5ff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 12px;
+}
+
+.photo img {
     width: 100%;
-    height: 110px;
-    padding: 12px;
-    border: 1px solid #ccd6e2;
+    height: 210px;
+    object-fit: cover;
+}
+
+.photo h3 {
+    color: #0756a5;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.info {
+    margin: 15px 0;
+    padding: 18px;
+    background: #edf5ff;
+    border-left: 5px solid #1685d5;
     border-radius: 8px;
-    font-size: 15px;
-    margin-top: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
 }
 
 button {
     background: #0756a5;
     color: white;
     border: none;
-    padding: 12px 22px;
-    border-radius: 7px;
-    margin-top: 12px;
-    font-size: 15px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #063c75;
 }
 
 .post {
-    background: #edf5ff;
+    background: #f0f6ff;
     padding: 15px;
     margin-top: 15px;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow-wrap: anywhere;
 }
 
 footer {
-    background: #034078;
+    background: #063c75;
     color: white;
     text-align: center;
     padding: 25px;
-    line-height: 1.8;
+    margin-top: 35px;
 }
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
     header h1 {
         font-size: 23px;
     }
-
     .banner h2 {
-        font-size: 24px;
+        font-size: 25px;
+    }
+    nav a {
+        display: inline-block;
+        font-size: 13px;
     }
 }
 </style>
@@ -135,86 +173,159 @@ footer {
 
 <header>
     <h1>TRƯỜNG THPT LÊ DUẨN</h1>
-    <p>Nơi lưu giữ thanh xuân và chắp cánh ước mơ</p>
+    <p>Tri thức - Ước mơ - Khát vọng</p>
 </header>
 
 <nav>
     <a href="#home">Trang chủ</a>
     <a href="#about">Giới thiệu</a>
-    <a href="#study">Học tập</a>
-    <a href="#activity">Hoạt động</a>
-    <a href="#community">Chia sẻ</a>
+    <a href="#activities">Hoạt động</a>
+    <a href="#gallery">Thư viện ảnh</a>
+    <a href="#sharing">Chia sẻ</a>
 </nav>
 
 <div class="banner" id="home">
-    <h2>CHÀO MỪNG ĐẾN VỚI THPT LÊ DUẨN</h2>
-    <p>Ba năm thanh xuân - Một đời thương nhớ</p>
+    <h2>THPT LÊ DUẨN</h2>
+    <p>Nơi lưu giữ những năm tháng thanh xuân tươi đẹp</p>
+    <p>Ba năm học - Một hành trình - Ngàn kỷ niệm</p>
 </div>
 
 <section id="about">
-    <h2>🏫 Giới thiệu về nhà trường</h2>
+    <h2 class="title">GIỚI THIỆU VỀ NHÀ TRƯỜNG</h2>
     <p>
-        Trường THPT Lê Duẩn là nơi học tập,
-        rèn luyện và trưởng thành của nhiều thế hệ học sinh.
-        Nơi đây lưu giữ những kỷ niệm đẹp về thầy cô,
-        bạn bè và những năm tháng thanh xuân đáng nhớ.
+        Trường THPT Lê Duẩn là nơi chắp cánh cho những ước mơ,
+        nơi các thế hệ học sinh được học tập, rèn luyện và trưởng thành.
+        Không chỉ là nơi truyền đạt kiến thức, mái trường còn là
+        nơi lưu giữ biết bao kỷ niệm đẹp của tuổi học trò.
     </p>
+
+    <div class="info">
+        <h3>🏫 Mái trường thân yêu</h3>
+        <p>
+        Ba năm gắn bó với thầy cô, bạn bè và mái trường
+        là khoảng thời gian đáng nhớ trong cuộc đời mỗi học sinh.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>📚 Phong trào học tập</h3>
+        <p>
+        Học sinh tích cực thi đua học tập, trao đổi kiến thức,
+        tham gia các phong trào học tốt và rèn luyện kỹ năng.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>🌱 Hoạt động ngoại khóa</h3>
+        <p>
+        Các hoạt động văn nghệ, thể thao, tình nguyện và
+        phong trào Đoàn góp phần tạo nên một môi trường
+        học đường năng động, đoàn kết.
+        </p>
+    </div>
 </section>
 
-<section id="study">
-    <h2>📚 Phong trào học tập</h2>
-    <p>
-        Cùng nhau thi đua học tốt, rèn luyện tốt,
-        phát huy tinh thần sáng tạo và chinh phục
-        những thành tích mới trong học tập.
-    </p>
+<section id="activities">
+    <h2 class="title">HOẠT ĐỘNG NỔI BẬT</h2>
+
+    <div class="info">
+        🎤 Hội thi Giai điệu tuổi hồng
+        <p>Sân chơi nghệ thuật để học sinh thể hiện tài năng và sự sáng tạo.</p>
+    </div>
+
+    <div class="info">
+        ⚽ Hoạt động thể thao
+        <p>Gắn kết tập thể, nâng cao sức khỏe và tinh thần đồng đội.</p>
+    </div>
+
+    <div class="info">
+        💙 Hoạt động tình nguyện
+        <p>Lan tỏa tinh thần trách nhiệm, sẻ chia và cống hiến.</p>
+    </div>
 </section>
 
-<section id="activity">
-    <h2>⚽ Hoạt động ngoại khóa</h2>
-    <p>
-        Những hoạt động văn nghệ, thể thao,
-        tình nguyện và trải nghiệm giúp học sinh
-        có thêm những kỷ niệm đẹp dưới mái trường.
+<section id="gallery">
+    <h2 class="title">📸 THƯ VIỆN HÌNH ẢNH</h2>
+    <p style="text-align:center;margin-bottom:20px">
+        Những khoảnh khắc đáng nhớ tại THPT Lê Duẩn
     </p>
+
+    <div class="gallery">
+        <div class="photo">
+            <img src="anh1.jpg" alt="Học sinh nhận giấy khen">
+            <h3>Thành tích học sinh</h3>
+        </div>
+
+        <div class="photo">
+            <img src="anh2.jpg" alt="Hội thi văn nghệ">
+            <h3>Giai điệu tuổi hồng</h3>
+        </div>
+
+        <div class="photo">
+            <img src="anh3.jpg" alt="Hoạt động tình nguyện">
+            <h3>Hoạt động tình nguyện</h3>
+        </div>
+
+        <div class="photo">
+            <img src="anh4.jpg" alt="Tập thể giáo viên">
+            <h3>Người lái đò thầm lặng</h3>
+        </div>
+
+        <div class="photo">
+            <img src="anh5.jpg" alt="Học sinh kéo co">
+            <h3>Sức trẻ học đường</h3>
+        </div>
+    </div>
 </section>
 
-<section id="community" class="community">
-    <h2>💬 Góc chia sẻ học sinh</h2>
-    <p>Hãy chia sẻ những kỷ niệm và câu chuyện của bạn!</p>
+<section id="sharing">
+    <h2 class="title">💌 GÓC CHIA SẺ HỌC SINH</h2>
+    <p>Hãy chia sẻ những kỷ niệm và câu chuyện của bạn tại mái trường Lê Duẩn!</p>
 
-    <textarea id="content"
-    placeholder="Bạn muốn chia sẻ điều gì về mái trường?"></textarea>
+    <input type="text" id="name" placeholder="Tên của bạn">
 
-    <button onclick="postArticle()">Đăng bài</button>
+    <textarea id="content" rows="4"
+    placeholder="Viết lời chia sẻ của bạn..."></textarea>
+
+    <button onclick="addPost()">Đăng bài chia sẻ</button>
 
     <div id="posts"></div>
 </section>
 
 <footer>
-    <h3>THPT LÊ DUẨN</h3>
-    <p>Ba năm thanh xuân - Mãi mãi tự hào</p>
-    <p>© 2026 - Website giới thiệu nhà trường</p>
+    <h3>TRƯỜNG THPT LÊ DUẨN</h3>
+    <p>Thanh xuân của chúng ta - Kỷ niệm không phai</p>
+    <p>Website giới thiệu và chia sẻ của học sinh</p>
 </footer>
 
 <script>
-function postArticle() {
+function addPost() {
+    let name = document.getElementById("name").value.trim();
     let content = document.getElementById("content").value.trim();
 
-    if (!content) {
-        alert("Vui lòng nhập nội dung!");
+    if (!name || !content) {
+        alert("Vui lòng nhập tên và nội dung!");
         return;
     }
 
     let post = document.createElement("div");
     post.className = "post";
-    post.textContent = content;
+
+    let title = document.createElement("h3");
+    title.textContent = "👤 " + name;
+
+    let message = document.createElement("p");
+    message.textContent = content;
+
+    post.appendChild(title);
+    post.appendChild(message);
 
     document.getElementById("posts").prepend(post);
+
+    document.getElementById("name").value = "";
     document.getElementById("content").value = "";
 }
 </script>
 
 </body>
 </html>
-
